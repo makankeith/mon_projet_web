@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mali Tourisme - Les Régions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="entete-principale">
+        <div class="conteneur-entete">
+            <h1 class="logo-titre">ExploreMali</h1>
+            <button class="bouton-menu" id="bouton-menu">&#9776;</button>
+            <nav class="navigation-principale" id="navigation-principale">
+                <a href="index.html" class="lien-navigation">Accueil</a>
+                <a href="regions.html" class="lien-navigation actif">Découvrir les Régions</a>
+                <a href="galerie.html" class="lien-navigation">Galerie Photos</a>
+                <a href="contact.html" class="lien-navigation">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="conteneur">
+        <section class="introduction-page animation-defilement">
+            <h2 class="titre-principal">Découvrez nos villes</h2>
+            <p>Utilisez les boutons ci-dessous pour filtrer les régions selon leur zone géographique.</p>
+            
+            <div class="barre-filtres">
+                <button class="bouton-filtre actif" data-cible="tous">Toutes les régions</button>
+                <button class="bouton-filtre" data-cible="sud-centre">Sud & Centre</button>
+                <button class="bouton-filtre" data-cible="nord">Nord & Désert</button>
+            </div>
+        </section>
+
+        <section class="grille-regions" id="grille-regions">
+            <div class="carte-region animation-defilement" data-zone="sud-centre">
+                <img src="bamako.jpeg" alt="Ville de Bamako" class="image-remplacement">
+                <div class="info-region">
+                    <h3>Bamako</h3>
+                    <p>La capitale vibrante au bord du fleuve Niger. Surnommée « la ville des trois caïmans », c'est une métropole en pleine effervescence  et son Musée National unique.</p>
+                </div>
+            </div>
+
+            <div class="carte-region animation-defilement" data-zone="sud-centre">
+                <div class="image-remplacement"><img src="kayes.jpeg" alt=""></div>
+                <div class="info-region">
+                    <h3> Kayes</h3>
+                    <p>La cité des rails. Connue pour ses voies ferrées, ses montagnes et ses magnifiques chutes d'eau comme les chutes de Félou.</p>
+                </div>
+            </div>
+
+            <div class="carte-region animation-defilement" data-zone="sud-centre">
+                <div class="image-remplacement"><img src="koulou2.jpeg" alt=""></div>
+                <div class="info-region">
+                    <h3> Koulikoro</h3>
+                    <p>Le Méguétan. Grand centre industriel historique situé au bord du fleuve Niger, célèbre pour ses montagnes sacrées.</p>
+                </div>
+            </div>
+
+            <div class="carte-region animation-defilement" data-zone="sud-centre">
+                <div class="image-remplacement"><img src="sikasso.jpeg" alt=""></div>
+                <div class="info-region">
+                    <h3> Sikasso</h3>
+                    <p>Le Kénédougou. Une région très verdoyante et agricole, célèbre pour son Mamelon historique et ses fruits abondants.</p>
+                </div>
+            </div>
+
+            <div class="carte-region animation-defilement" data-zone="sud-centre">
+                <div class="image-remplacement"><img src="segou.jpeg" alt=""></div>
+                <div class="info-region">
+                    <h3> Ségou</h3>
+                    <p>La cité des Balanzans. Ancienne capitale du royaume bambara, très réputée pour son architecture et ses poteries traditionnelles.</p>
+                </div>
+            </div>
+
+            <div class="carte-region animation-defilement" data-zone="sud-centre">
+                <div class="image-remplacement"><img src="peche.jpeg" alt=""></div>
+                <div class="info-region">
+                    <h3> Mopti</h3>
+                    <p>La Venise malienne. Un carrefour fluvial dynamique au confluent du Niger et du Bani, célèbre pour son grand port de pirogues.</p>
+                </div>
+            </div>
+
+            <div class="carte-region animation-defilement" data-zone="nord">
+                <div class="image-remplacement"><img src="djenne.jpeg" alt=""></div>
+                <div class="info-region">
+                    <h3> Tombouctou</h3>
+                    <p>La cité des 333 saints. Ville mystique aux portes du grand désert, mondialement connue pour ses mosquées anciennes en terre.</p>
+                </div>
+            </div>
+
+            <div class="carte-region animation-defilement" data-zone="nord">
+                <div class="image-remplacement"><img src="gao.jpeg" alt=""></div>
+                <div class="info-region">
+                    <h3> Gao</h3>
+                    <p>La cité des Askia. Berceau d'un grand empire médiéval, elle abrite le célèbre Tombeau des Askia, chef-d'œuvre architectural.</p>
+                </div>
+            </div>
+
+            <div class="carte-region animation-defilement" data-zone="nord">
+                <div class="image-remplacement"><img src="kidal.jpeg" alt=""></div>
+                <div class="info-region">
+                    <h3>8. Kidal</h3>
+                    <p>L'Adrar des Ifoghas. Région montagneuse unique au cœur du désert, riche d'une culture nomade ancestrale fascinante.</p>
+                </div>
+            </div>
+
+            <div class="carte-region animation-defilement" data-zone="nord">
+                <div class="image-remplacement"><img src="taoudeni.jpeg" alt=""></div>
+                <div class="info-region">
+                    <h3>Taoudénit</h3>
+                    <p>Le bassin du sel. Région désertique isolée et célèbre pour ses mines de sel gemme exploitées depuis des siècles.</p>
+                </div>
+            </div>
+
+            <div class="carte-region animation-defilement" data-zone="nord">
+                <div class="image-remplacement"><img src="menaka.jpeg" alt=""></div>
+                <div class="info-region">
+                    <h3>Ménaka</h3>
+                    <p>L'Azawagh. Région frontalière de l'est caractérisée par ses belles collines de sable et ses traditions d'élevage pastoral.</p>
+                </div>
+            </div>
+            
+            <div class="carte-region animation-defilement" data-zone="sud-centre">
+                <img src="badian.jpeg" alt="Falaise de Bandiagara" class="image-remplacement">
+                <div class="info-region">
+                    <h3>Bandiagara</h3>
+                    <p>Le cœur mystique du Pays Dogon. Classée au patrimoine mondial de l'UNESCO, elle ouvre les portes d'un paysage spectaculaire de falaises de grès où l'architecture en banco .</p>
+                </div>
+            </div>
+
+            <div class="carte-region animation-defilement" data-zone="sud-centre">
+                <img src="nioro.jpeg" alt="Nioro du Sahel" class="image-remplacement">
+                <div class="info-region">
+                    <h3>Nioro</h3>
+                    <p>Une cité historique et un haut lieu de spiritualité. Nioro du Sahel est une ville sainte célèbre pour sa grande mosquée, son patrimoine religieux vénéré.</p>
+                </div>
+            </div>
+
+            <div class="carte-region animation-defilement" data-zone="sud-centre">
+                <img src="bougouni.jpeg" alt="Ville de Bougouni" class="image-remplacement">
+                <div class="info-region">
+                    <h3>Bougouni</h3>
+                    <p>La capitale du Banimonotié. Carrefour verdoyant et dynamique, Bougouni est réputée pour sa richesse agricole, son hospitalité chaleureuse </p>
+                </div>
+            </div>
+
+            <div class="carte-region animation-defilement" data-zone="sud-centre">
+                <img src="koutiala.jpeg" alt="Ville de Koutiala" class="image-remplacement">
+                <div class="info-region">
+                    <h3>Koutiala</h3>
+                    <p>La grande capitale de l'or blanc (le coton). Deuxième ville industrielle du Mali, Koutiala est le poumon économique du Mali. </p>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="pied-de-page">
+        <p>&copy; 2026 - Projet de Classe. Développé par Keïta Makan et Diarra Seydou.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

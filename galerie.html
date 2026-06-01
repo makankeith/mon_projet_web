@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExploreMali - Galerie Photos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="entete-principale">
+        <div class="conteneur-entete">
+            <h1 class="logo-titre">ExploreMali</h1>
+            <button class="bouton-menu" id="bouton-menu">&#9776;</button>
+            <nav class="navigation-principale" id="navigation-principale">
+                <a href="index.html" class="lien-navigation">Accueil</a>
+                <a href="regions.html" class="lien-navigation">Découvrir les Régions</a>
+                <a href="galerie.html" class="lien-navigation actif">Galerie Photos</a>
+                <a href="contact.html" class="lien-navigation">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="conteneur">
+        <section class="introduction-page animation-defilement">
+            <h2 class="titre-principal">Galerie Visuelle</h2>
+            <p>Admirez la beauté de notre pays à travers ce carrousel immersif et notre sélection d'images.</p>
+        </section>
+
+        <section class="section-carrousel animation-defilement">
+            <div class="cadre-carrousel">
+                
+                <div class="diapositive-carrousel active">
+                    <div class="image-remplacement"><img src="fleuve.jpeg" alt="Fleuve Niger"></div>
+                    <div class="legende-diapo">Le fleuve Niger majestueux au cours de la journée</div>
+                </div>
+                
+                <div class="diapositive-carrousel">
+                    <div class="image-remplacement"><img src="banco.jpeg" alt="Architecture en banco"></div>
+                    <div class="legende-diapo">Détails d'un monument traditionnel fait en argile banco</div>
+                </div>
+                
+                <div class="diapositive-carrousel">
+                    <div class="image-remplacement"><img src="desert.jpeg" alt="Désert malien"></div>
+                    <div class="legende-diapo">Les dunes dorées aux portes du grand désert malien</div>
+                </div>
+                
+                <div class="diapositive-carrousel">
+                    <div class="image-remplacement"><img src="bceao.jpeg" alt="Tour BCEAO"></div>
+                    <div class="legende-diapo">L'architecture moderne au cœur de Bamako</div>
+                </div>
+                
+                <div class="diapositive-carrousel">
+                    <div class="image-remplacement"><img src="pirogue.jpeg" alt="Pirogues"></div>
+                    <div class="legende-diapo">Pirogues traditionnelles naviguant au crépuscule</div>
+                </div>
+                
+                <div class="diapositive-carrousel">
+                    <div class="image-remplacement"><img src="badian.jpeg" alt="Bandiagara"></div>
+                    <div class="legende-diapo">Les paysages grandioses et mystiques du Pays Dogon</div>
+                </div>
+
+                <button class="bouton-carrousel bouton-gauche" id="bouton-gauche">&#10094;</button>
+                <button class="bouton-carrousel bouton-droite" id="bouton-droite">&#10095;</button>
+            </div>
+        </section>
+
+        <section class="grille-statique-galerie">
+            <div class="boite-photo animation-defilement">
+                <div class="image-remplacement"><img src="local.jpeg" alt="Artisanat"></div>
+                <div class="contenu-boite">
+                    <p class="description-photo">Artisanat local</p>
+                </div>
+            </div>
+            
+            <div class="boite-photo animation-defilement">
+                <div class="image-remplacement"><img src="marche.jpeg" alt="Marché"></div>
+                <div class="contenu-boite">
+                    <p class="description-photo">Marché traditionnel</p>
+                </div>
+            </div>
+            
+            <div class="boite-photo animation-defilement">
+                <div class="image-remplacement"><img src="instrument.jpeg" alt="Musique"></div>
+                <div class="contenu-boite">
+                    <p class="description-photo">Instruments de musique</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pied-de-page">
+        <p>&copy; 2026 - Projet de Classe IG1 SOIR. Développé avec fierté par Keïta Makan et Diarra Seydou.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

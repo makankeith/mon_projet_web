@@ -1,0 +1,816 @@
+/* Importation des polices modernes (Poppins pour les titres, Inter pour le texte) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap');
+
+/* Styles de base et remise à zéro */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #FFFFFF; 
+    color: #0F172A; 
+    line-height: 1.8;
+    overflow-x: hidden; /* Empêche les débordements dus aux animations 3D */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    color: #0F172A;
+}
+
+.conteneur {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ======================================================= */
+/* ANIMATIONS ULTRA MODERNES                               */
+/* ======================================================= */
+
+@keyframes fadeInDown {
+    0% { opacity: 0; transform: translateY(-40px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes slideInLeft {
+    0% { opacity: 0; transform: translateX(-80px) skewX(10deg); }
+    100% { opacity: 1; transform: translateX(0) skewX(0); }
+}
+
+@keyframes slideInRight {
+    0% { opacity: 0; transform: translateX(80px) skewX(-10deg); }
+    100% { opacity: 1; transform: translateX(0) skewX(0); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 10px 25px rgba(14, 165, 233, 0.2); }
+    50% { transform: scale(1.03); box-shadow: 0 20px 40px rgba(14, 165, 233, 0.4); }
+    100% { transform: scale(1); box-shadow: 0 10px 25px rgba(14, 165, 233, 0.2); }
+}
+
+@keyframes shineEffect {
+    0% { left: -100%; top: -100%; opacity: 0; }
+    30% { left: 10%; top: 10%; opacity: 0.8; }
+    100% { left: 100%; top: 100%; opacity: 0; }
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 10px 25px rgba(20, 184, 166, 0.1); }
+    50% { box-shadow: 0 15px 35px rgba(20, 184, 166, 0.25); }
+    100% { box-shadow: 0 10px 25px rgba(20, 184, 166, 0.1); }
+}
+
+/* NOUVEAU : Mouvement panoramique infini pour la bannière */
+@keyframes slowPan {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* NOUVEAU : Animation du trait jaune sous les titres */
+@keyframes drawLine {
+    0% { width: 0; left: 50%; }
+    100% { width: 60%; left: 20%; }
+}
+
+/* ======================================================= */
+
+/* Entête et Barre de navigation */
+.entete-principale {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(15px); 
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 25px rgba(15, 23, 42, 0.04);
+    animation: fadeInDown 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; /* Effet rebond */
+}
+
+.conteneur-entete {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: block;
+    padding: 15px 20px;
+}
+
+.logo-titre {
+    color: #0EA5E9; 
+    display: inline-block;
+    font-size: 28px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    text-transform: uppercase;
+    animation: slideInLeft 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; 
+    transition: transform 0.3s ease;
+}
+
+.logo-titre:hover {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+.bouton-menu {
+    float: right;
+    background: none;
+    border: 2px solid #0EA5E9;
+    color: #0EA5E9;
+    font-size: 22px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: none;
+    transition: all 0.3s ease;
+}
+
+.bouton-menu:hover {
+    background-color: #0EA5E9;
+    color: #FFF;
+    transform: rotate(90deg);
+}
+
+.navigation-principale {
+    float: right;
+    margin-top: 8px;
+    animation: slideInRight 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; 
+}
+
+.lien-navigation {
+    color: #64748B; 
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 30px;
+    position: relative;
+    transition: color 0.3s ease-out;
+}
+
+/* NOUVEAU : Effet de soulignement magique sur le menu */
+.lien-navigation::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 15px;
+    right: 15px;
+    height: 3px;
+    background-color: #0EA5E9;
+    border-radius: 5px;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.lien-navigation:hover::after, .lien-navigation.actif::after {
+    transform: scaleX(1);
+}
+
+.lien-navigation:hover, .lien-navigation.actif {
+    color: #0EA5E9;
+}
+
+.conteneur-entete::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* ======================================================= */
+/* ACCUEIL : PHOTO IMMERSIVE & ANIMATIONS                  */
+/* ======================================================= */
+.banniere-accueil {
+    background-image: url('hero-mali.jpg'); 
+    background-size: 120%; /* Plus grand pour permettre le mouvement */
+    background-position: center; 
+    background-repeat: no-repeat;
+    height: 100vh; 
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-bottom-left-radius: 40px; 
+    border-bottom-right-radius: 40px;
+    position: relative; 
+    overflow: hidden; 
+    box-shadow: 0 15px 45px rgba(15, 23, 42, 0.2);
+    margin-bottom: 50px;
+    animation: fadeInDown 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards, slowPan 25s linear infinite alternate; 
+}
+
+.banniere-accueil::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.6) 0%, rgba(14, 165, 233, 0.2) 100%); 
+    z-index: 1; 
+}
+
+.contenu-banniere {
+    position: relative;
+    z-index: 2; 
+    color: #FFFFFF;
+    text-shadow: 0 4px 15px rgba(15, 23, 42, 0.5); 
+    width: 90%;
+    max-width: 900px;
+}
+
+.banniere-accueil h2 {
+    font-size: 56px; 
+    margin-bottom: 25px;
+    color: #FFFFFF;
+    font-weight: 700;
+    text-transform: capitalize;
+    letter-spacing: -1px;
+    animation: slideInLeft 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; 
+}
+
+.banniere-accueil p {
+    font-size: 22px;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    font-weight: 400;
+    animation: slideInRight 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; 
+}
+
+.bouton-action {
+    display: inline-block;
+    background-color: #FFFFFF; 
+    color: #0EA5E9; 
+    padding: 18px 45px;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 50px; 
+    font-size: 20px;
+    box-shadow: 0 10px 25px rgba(14, 165, 233, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: pulse 2.5s infinite; 
+    position: relative;
+    overflow: hidden;
+}
+
+/* NOUVEAU : Balayage brillant sur le bouton au survol */
+.bouton-action::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(14, 165, 233, 0.2), transparent);
+    transform: skewX(-20deg);
+    transition: all 0.5s ease;
+}
+
+.bouton-action:hover::before {
+    left: 150%;
+}
+
+.bouton-action:hover {
+    background-color: #0F172A; 
+    color: #FFFFFF;
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.3);
+    animation-play-state: paused; 
+}
+
+/* ======================================================= */
+
+/* Titres des sections */
+.presentation-introduction {
+    text-align: center;
+    margin: 100px 0 50px 0; 
+}
+
+.titre-section, .titre-principal {
+    font-size: 36px;
+    color: #0F172A; 
+    margin-bottom: 25px;
+    text-align: center;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 12px;
+}
+
+/* Le trait jaune se dessine au lieu d'apparaître d'un coup */
+.titre-section::after, .titre-principal::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+    width: 60%;
+    height: 5px;
+    background-color: #FACC15; 
+    border-radius: 10px;
+    animation: drawLine 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Blocs de points forts */
+.points-forts {
+    display: block;
+    margin-top: 60px;
+    text-align: center;
+    perspective: 1000px; /* Ajoute de la profondeur pour la 3D */
+}
+
+.carte-point {
+    width: 31%;
+    display: inline-block;
+    vertical-align: top;
+    margin: 1%;
+    background-color: #F1F5F9; 
+    padding: 45px 25px;
+    border-radius: 24px; 
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05); 
+    border: 1px solid #E2E8F0; 
+    position: relative; 
+    overflow: hidden; 
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.5s ease-out, border-color 0.5s ease-out;
+    transform-style: preserve-3d; /* Permet la rotation 3D du contenu */
+}
+
+.carte-point:hover {
+    transform: translateY(-20px) rotateX(5deg) rotateY(-2deg); /* Effet de lévitation 3D */
+    box-shadow: 0 30px 60px rgba(15, 23, 42, 0.12);
+    border-color: #14B8A6; 
+}
+
+.carte-point::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, transparent 40%, rgba(20, 184, 166, 0.5) 50%, transparent 60%);
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.carte-point:hover::before {
+    animation: shineEffect 0.7s ease-out forwards; 
+    opacity: 1;
+}
+
+.carte-point img, 
+.carte-point .image-remplacement {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: none;
+    margin-bottom: 20px;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Zoom ultra fluide */
+}
+
+.carte-point:hover img {
+    transform: scale(1.1) rotate(1deg); /* Léger zoom et rotation au survol */
+}
+
+.carte-point h4 {
+    margin: 0 0 15px 0;
+    color: #14B8A6; 
+    font-size: 24px;
+    font-weight: 700;
+    transition: transform 0.3s ease;
+}
+
+.carte-point:hover h4 {
+    transform: translateZ(20px); /* Fait ressortir le texte en 3D */
+}
+
+.carte-point p {
+    color: #64748B;
+    font-size: 16px;
+}
+
+/* Filtres */
+.introduction-page {
+    text-align: center;
+    margin: 80px 0 40px 0;
+}
+
+.barre-filtres {
+    margin: 30px 0;
+}
+
+.bouton-filtre {
+    background-color: #FFFFFF;
+    border: 2px solid #F1F5F9;
+    color: #64748B;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 8px;
+    border-radius: 40px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.03);
+}
+
+.bouton-filtre:hover, .bouton-filtre.actif {
+    background-color: #FB923C; 
+    color: #FFFFFF;
+    border-color: #FB923C;
+    box-shadow: 0 10px 25px rgba(251, 146, 60, 0.4);
+    transform: translateY(-5px) scale(1.05); /* Effet de saut au clic/survol */
+}
+
+/* Grille Régions */
+.grille-regions {
+    display: block;
+    margin-top: 50px;
+    text-align: center;
+    perspective: 1200px;
+}
+
+.carte-region {
+    width: 31%; 
+    display: inline-block;
+    vertical-align: top;
+    margin: 1%;
+    background-color: #FFFFFF;
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08); 
+    border-radius: 24px; 
+    overflow: hidden; 
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.5s ease-out, border-color 0.5s ease-out;
+    text-align: left;
+    border: 1px solid #F1F5F9;
+    animation: pulseGlow 3s infinite; 
+}
+
+.carte-region:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(15, 23, 42, 0.2);
+    border-color: #FACC15; 
+    animation-play-state: paused; 
+}
+
+.carte-region img,
+.carte-region .image-remplacement {
+    display: block;
+    width: 100%;
+    height: 250px; 
+    object-fit: cover; 
+    background-color: #F1F5F9; 
+    border: none;
+    border-radius: 0; 
+    margin-bottom: 0;
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.carte-region:hover img {
+    transform: scale(1.12);
+}
+
+.info-region {
+    display: block;
+    width: 100%;
+    padding: 30px 25px;
+    text-align: center;
+    position: relative;
+    z-index: 2; /* Reste au-dessus de l'image qui zoome */
+    background-color: #FFFFFF;
+}
+
+.info-region h3 {
+    color: #0F172A; 
+    margin-bottom: 15px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.info-region p {
+    color: #64748B; 
+    font-size: 16px;
+}
+
+/* Carrousel */
+.section-carrousel {
+    margin: 80px auto;
+    max-width: 1000px;
+}
+
+.cadre-carrousel {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    background-color: #F1F5F9;
+    border-radius: 30px; 
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(15, 23, 42, 0.15);
+}
+
+.diapositive-carrousel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: scale(1.1); /* Zoom de départ */
+    transition: opacity 1.2s ease-in-out, transform 1.2s ease-out; 
+    display: none;
+}
+
+.diapositive-carrousel.active {
+    opacity: 1;
+    transform: scale(1); /* Dézoom fluide à l'apparition */
+    display: block;
+}
+
+.diapositive-carrousel img,
+.diapositive-carrousel .image-remplacement {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border: none;
+    background-color: transparent;
+}
+
+.legende-diapo {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.95), transparent); 
+    color: #FFFFFF;
+    padding: 80px 20px 25px 20px; 
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s; /* Arrive avec un léger décalage */
+}
+
+.diapositive-carrousel.active .legende-diapo {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.bouton-carrousel {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.9); 
+    color: #0EA5E9;
+    border: none;
+    font-size: 24px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%; 
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    backdrop-filter: blur(5px);
+}
+
+.bouton-gauche { left: 25px; }
+.bouton-droite { right: 25px; }
+
+.bouton-carrousel:hover { 
+    background-color: #0EA5E9;
+    color: #FFFFFF;
+    transform: translateY(-50%) scale(1.15); /* S'agrandit au survol */
+    box-shadow: 0 15px 30px rgba(14, 165, 233, 0.4);
+}
+
+/* Grille Statique */
+.grille-statique-galerie {
+    margin-top: 60px;
+    text-align: center;
+}
+
+.boite-photo {
+    width: 31%;
+    display: inline-block;
+    margin: 1%;
+    background-color: #FFFFFF;
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.boite-photo:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+}
+
+.boite-photo img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    transition: filter 0.4s ease;
+}
+
+.boite-photo:hover img {
+    filter: contrast(1.1) brightness(1.05); /* Rends la photo plus éclatante au survol */
+}
+
+.description-photo {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 15px;
+    color: #0F172A; 
+    transition: color 0.3s ease;
+}
+
+.boite-photo:hover .description-photo {
+    color: #0EA5E9;
+}
+
+/* Formulaire Contact */
+.formulaire-section {
+    max-width: 750px;
+    margin: 100px auto;
+    background-color: #F1F5F9; 
+    padding: 60px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.06);
+    transition: box-shadow 0.4s ease;
+}
+
+.formulaire-section:hover {
+    box-shadow: 0 25px 50px rgba(15, 23, 42, 0.1);
+}
+
+.groupe-formulaire {
+    margin-bottom: 30px;
+}
+
+.groupe-formulaire label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #0F172A; 
+    transition: color 0.3s ease;
+}
+
+.groupe-formulaire input, .groupe-formulaire select, .groupe-formulaire textarea {
+    width: 100%;
+    padding: 18px;
+    background-color: #FFFFFF;
+    border: 2px solid #E2E8F0;
+    color: #0F172A;
+    font-family: inherit;
+    font-size: 16px;
+    border-radius: 16px; 
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.groupe-formulaire input:focus, .groupe-formulaire select:focus, .groupe-formulaire textarea:focus {
+    border-color: #0EA5E9; 
+    box-shadow: 0 10px 25px rgba(14, 165, 233, 0.15); 
+    transform: translateY(-2px); /* Légère élévation de l'input */
+    outline: none;
+}
+
+/* Change la couleur du label quand l'input est focus (nécessite le combinateur frère-adjacent si le label est après, mais ici on gère le focus state simple) */
+.groupe-formulaire:focus-within label {
+    color: #0EA5E9;
+}
+
+.bouton-soumettre {
+    background-color: #0EA5E9; 
+    color: #FFFFFF;
+    border: none;
+    padding: 20px 30px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    border-radius: 16px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 25px rgba(14, 165, 233, 0.25);
+}
+
+.bouton-soumettre:hover {
+    background-color: #14B8A6; 
+    box-shadow: 0 15px 35px rgba(20, 184, 166, 0.4);
+    transform: translateY(-5px) scale(1.01);
+}
+
+/* Alerte */
+.alerte-flottante {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px); /* Caché en haut au départ */
+    background-color: #14B8A6; 
+    color: #FFFFFF;
+    padding: 18px 40px;
+    border-radius: 50px;
+    box-shadow: 0 15px 40px rgba(20, 184, 166, 0.4);
+    z-index: 2000;
+    font-weight: 600;
+    display: block; /* Modifié pour l'animation JS */
+    opacity: 0;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.6s ease;
+}
+
+.alerte-flottante.afficher {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* Pied de page */
+.pied-de-page {
+    background-color: #0F172A; 
+    color: #F1F5F9;
+    text-align: center;
+    padding: 50px 20px;
+    margin-top: 100px;
+    font-size: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ligne colorée animée en haut du footer */
+.pied-de-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #0EA5E9, #FACC15, transparent);
+    animation: drawLine 3s linear infinite;
+}
+
+.pied-de-page p {
+    color: #64748B; 
+}
+
+/* Image Remplacement Générique */
+.image-remplacement {
+    background-color: #F1F5F9;
+    border: 2px dashed #CBD5E1;
+    color: #64748B;
+    display: block;
+    text-align: center;
+    line-height: 240px;
+    font-style: italic;
+    font-weight: 600;
+}
+
+/* Animation Défilement (Scroll Reveal amélioré) */
+.animation-defilement {
+    opacity: 0;
+    transform: translateY(60px) scale(0.98);
+    transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animation-defilement.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .bouton-menu { display: block; }
+    .navigation-principale {
+        display: none;
+        width: 100%;
+        float: none;
+        margin-top: 15px;
+        background-color: rgba(255, 255, 255, 0.98);
+        padding: 15px 0;
+        box-shadow: 0 15px 30px rgba(15, 23, 42, 0.1);
+        border-radius: 16px;
+        transform-origin: top;
+    }
+    .navigation-principale.active { 
+        display: block; 
+        animation: fadeInDown 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; 
+    }
+    .lien-navigation {
+        display: block;
+        margin: 10px 20px;
+        background-color: #F1F5F9;
+    }
+    .carte-point, .carte-region, .boite-photo {
+        width: 95%; 
+        display: block;
+        margin: 25px auto;
+    }
+    .banniere-accueil {
+        padding: 80px 20px;
+        height: auto; 
+        border-radius: 0 0 25px 25px;
+    }
+    .banniere-accueil h2 {
+        font-size: 34px;
+    }
+}

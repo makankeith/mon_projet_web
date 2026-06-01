@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mali Tourisme - Contact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="entete-principale">
+        <div class="conteneur-entete">
+            <h1 class="logo-titre">ExploreMali</h1>
+            <button class="bouton-menu" id="bouton-menu">&#9776;</button>
+            <nav class="navigation-principale" id="navigation-principale">
+                <a href="index.html" class="lien-navigation">Accueil</a>
+                <a href="regions.html" class="lien-navigation">Découvrir les Régions</a>
+                <a href="galerie.html" class="lien-navigation">Galerie Photos</a>
+                <a href="contact.html" class="lien-navigation actif">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="alerte-flottante" id="alerte-flottante"></div>
+
+    <main class="conteneur">
+        <section class="formulaire-section animation-defilement">
+            <h2 class="titre-principal">Planifiez votre voyage</h2>
+            <p>Remplissez ce formulaire pour recevoir des informations touristiques gratuites sur la région de votre choix.</p>
+
+            <form id="formulaire-contact" class="formulaire-traditionnel">
+                
+                <div class="groupe-formulaire">
+                    <label for="nom-complet">Nom et Prénom :</label>
+                    <input type="text" id="nom-complet" required placeholder="Votre nom complet ici">
+                </div>
+
+                <div class="groupe-formulaire">
+                    <label for="adresse-courriel">Adresse Email :</label>
+                    <input type="email" id="adresse-courriel" required placeholder="exemple@domaine.com">
+                </div>
+
+                <div class="groupe-formulaire">
+                    <label for="choix-region">Sélectionnez la région à visiter :</label>
+                    <select id="choix-region" required>
+                        <option value="">-- Choisissez une région malienne --</option>
+                        <option value="Kayes">1. Kayes</option>
+                        <option value="Koulikoro">2. Koulikoro</option>
+                        <option value="Sikasso">3. Sikasso</option>
+                        <option value="Ségou">4. Ségou</option>
+                        <option value="Mopti">5. Mopti</option>
+                        <option value="Tombouctou">6. Tombouctou</option>
+                        <option value="Gao">7. Gao</option>
+                        <option value="Kidal">8. Kidal</option>
+                        <option value="Taoudénit">9. Taoudénit</option>
+                        <option value="Ménaka">10. Ménaka</option>
+                        <option value="Bandiagara">11.Bandiangara</option>
+                        <option value="Koutiala">12.Koutiala</option>
+                        <option value="Bougouni">13.Bougouni</option>
+                    </select>
+                </div>
+
+                <div class="groupe-formulaire">
+                    <label for="message-utilisateur">Votre Message ou Question :</label>
+                    <textarea id="message-utilisateur" rows="5" required placeholder="Que voulez-vous savoir sur cette région ?"></textarea>
+                </div>
+
+                <button type="submit" class="bouton-soumettre">Envoyer la demande</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="pied-de-page">
+        <p>&copy; 2026 - Projet de Classe. Développé par Keïta Makan et Diarra Seydou.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
